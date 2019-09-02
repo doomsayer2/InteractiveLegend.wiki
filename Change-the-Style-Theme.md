@@ -5,7 +5,7 @@ As we are currently using the great [Ant Design](https://ant.design/) library we
 2. Assuming you are in your projects root folder now, we move into the `node_modules/antd/dist` and create there a new file called `my-theme.less`. **Hint** from the commandline you can do this with the `touch` command.
 
 3. Next we make our adjustments based on the [Official Documentation](https://ant.design/docs/react/customize-theme) and then save the file. For example the file could look like this:
-```css
+```less
 @import "./antd.less";   // Import Ant Design styles by less entry
 
 @primary-color: #d228e9;                         // primary color for all components
@@ -22,3 +22,11 @@ As we are currently using the great [Ant Design](https://ant.design/) library we
 @border-color-base: #d9d9d9;                     // major border color
 @box-shadow-base: 0 2px 8px rgba(0, 0, 0, .15);  // major shadow for layers
 ```
+
+4. After we made our changes we execute the following command in the current location we are in (should be still in `node_modules`). The command will compile the less to plain css. 
+```bash
+lessc --js my-theme.less ../../../src/style/custom-antd.css
+```
+**Notice**: You may need to adjust the project path fitting to your project. However, for this project the path should work like this.
+
+5. Now we can `import` the `custom-antd.css` inside our main css file instead of the official css file. This will override the defaults and keep all other things untouched.
